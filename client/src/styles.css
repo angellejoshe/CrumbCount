@@ -89,7 +89,7 @@ select:focus-visible {
    ========================================= */
 
 .sidebar {
-  position: relative;
+  position: fixed;
   inset: 0 auto 0 0;
   width: var(--sidebar-width);
   min-height: 100vh;
@@ -99,32 +99,6 @@ select:focus-visible {
   background: var(--primary);
   color: #fff;
   z-index: 10;
-  flex-shrink: 0;
-  transition: width 0.25s ease;
-}
-
-.sidebar.sidebar-collapsed {
-  width: 76px;
-  min-width: 76px;
-}
-
-.sidebar-toggle {
-  position: absolute;
-  top: 24px;
-  right: -13px;
-  z-index: 10;
-  width: 26px;
-  height: 26px;
-  border: 1px solid #e5e1dc;
-  border-radius: 50%;
-  background: #ffffff;
-  color: #555;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 15px;
-  transition: background 0.2s ease;
 }
 
 .sidebar-brand {
@@ -185,29 +159,6 @@ select:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 4px;
-}
-
-.sidebar-toggle:hover {
-  background: #f5f2ee;
-}
-
-.sidebar-collapsed .sidebar-brand {
-  justify-content: center;
-}
-
-.sidebar-collapsed .sidebar-nav {
-  align-items: center;
-}
-
-.sidebar-collapsed .nav-item {
-  justify-content: center;
-  width: 48px;
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.sidebar-collapsed .nav-indicator {
-  display: none;
 }
 
 .nav-item {
@@ -958,14 +909,23 @@ select:focus-visible {
   }
 
   .app-shell {
+    min-height: 100vh;
     display: block;
   }
 
   .sidebar {
     position: static;
+    inset: auto;
     width: 100%;
     min-height: auto;
     padding: 16px;
+  }
+
+  .main-content {
+    width: 100%;
+    min-height: auto;
+    margin-left: 0;
+    padding: var(--screen-padding);
   }
 
 .sidebar-brand {
@@ -1001,13 +961,6 @@ select:focus-visible {
 }
   .nav-indicator {
     display: none;
-  }
-
-  .main-content {
-    width: 100%;
-    min-height: auto;
-    margin-left: 0;
-    padding: var(--screen-padding);
   }
 
   .page-title {
